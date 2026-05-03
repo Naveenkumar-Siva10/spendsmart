@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendSmart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>SpendSmart</h1>
+    <p>Your personal finance tracker</p>
+  </header>
+
+  <main>
+
+    <section class="summary">
+      <div class="card income-card">
+        <p>Total Income</p>
+        <h2 id="total-income">₹0</h2>
+      </div>
+      <div class="card expense-card">
+        <p>Total Expenses</p>
+        <h2 id="total-expense">₹0</h2>
+      </div>
+      <div class="card balance-card">
+        <p>Balance</p>
+        <h2 id="balance">₹0</h2>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h3>Add Transaction</h3>
+      <form id="transaction-form">
+        <input type="text" id="desc"
+          placeholder="Description e.g. Salary, Rent" required>
+        <input type="number" id="amount"
+          placeholder="Amount in ₹" required>
+        <select id="type">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+       <select id="category">
+  <!-- JS will fill this automatically -->
+</select>
+
+        <input type="date" id="date">
+        <button type="submit">+ Add Transaction</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+
+  <div class="list-header">
+    <h3>Transactions</h3>
+    <span id="txn-count" class="txn-count">0 records</span>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar">
+
+    <!-- Type filter buttons -->
+    <div class="filter-group">
+      <button class="filter-btn active" data-filter="all"
+        onclick="setFilter('all',this)">All</button>
+      <button class="filter-btn income" data-filter="income"
+        onclick="setFilter('income',this)">Income</button>
+      <button class="filter-btn expense" data-filter="expense"
+        onclick="setFilter('expense',this)">Expense</button>
+    </div>
+
+    <!-- Category dropdown filter -->
+    <select id="filter-category" onchange="renderList()">
+      <option value="all">All categories</option>
+    </select>
+
+    <!-- Search box -->
+    <input type="text" id="filter-search"
+      placeholder="Search transactions..."
+      oninput="renderList()">
+
+    <!-- Clear filters -->
+    <button class="clear-btn" onclick="clearFilters()">
+      Clear filters
+    </button>
+
+  </div>
+
+  <ul id="transaction-list"></ul>
+
+</section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
